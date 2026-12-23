@@ -1,0 +1,79 @@
+name: Bug report
+description: Something on the radio, in the emulator or in the web patcher did the wrong thing.
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing. Everything here is public, so leave out your address, phone number and anything you would not put on the air. Your call sign is optional.
+  - type: dropdown
+    id: project
+    attributes:
+      label: What were you using?
+      options:
+        - B-ICAT on an Icom IC-705
+        - B-ICAT IC-705 emulator
+        - Frank Mode on a Kenwood TH-D74
+        - TH-D74 emulator
+        - A web patcher or installer on billytech.org
+        - Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did it happen?
+      options:
+        - On the real radio
+        - In the emulator
+        - In the browser, before anything reached the radio
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Radio model and region (E, A, J...), the radio's own firmware version (MENU > Information), and the release you installed (for example PRJ-20261219 or the name of the updater file).
+      placeholder: "IC-705 E, Icom 1.41, PRJ-20261219"
+    validations:
+      required: true
+  - type: input
+    id: feature
+    attributes:
+      label: Which app, mode or menu?
+      placeholder: "FT8 app / DMR receive / Wires-X / installer step 3"
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do?
+      description: Step by step, so someone else can make it happen again.
+      placeholder: |
+        1. Turned the radio on with the card in
+        2. Opened ...
+        3. Pressed ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: If the web patcher or installer gave you a "Copy diagnostics" block, paste it here. If the radio wrote a log file to the SD card, attach it.
+      render: text
+  - type: textarea
+    id: media
+    attributes:
+      label: Photos, screenshots or audio
+      description: A photo of the radio's screen is often the fastest way to show it. Drag files in here.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send
+      options:
+        - label: I kept a backup of my radio's original firmware and settings.
+        - label: I checked the open issues and this is not already reported.

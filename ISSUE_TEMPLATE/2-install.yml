@@ -1,0 +1,59 @@
+name: Won't install, won't boot, or stuck
+description: The patcher refused the file, the update failed part way, or the radio won't start normally.
+labels: ["install", "needs-triage", "priority"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Don't panic, and don't keep re-flashing yet.** Both radios usually have a way back: on the IC-705, hold POWER at a cold power-on to start the other firmware slot; on the TH-D74, Kenwood's updater never touches the boot code, so programming mode (hold PTT and 1 at power-on) and the stock updater should bring it back. See the project page first, then tell us what happened.
+  - type: dropdown
+    id: project
+    attributes:
+      label: Which radio?
+      options:
+        - Icom IC-705 (B-ICAT)
+        - Kenwood TH-D74 (Frank Mode)
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Radio region, the radio's firmware version before you started, and the release or file you were installing.
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Where did it stop?
+      options:
+        - The web patcher refused my firmware file
+        - The patcher finished but the radio refused the update
+        - The update started and stopped part way
+        - The update finished but the radio won't boot normally
+        - It boots, but the new features are missing
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: computer
+    attributes:
+      label: Computer and browser
+      placeholder: "Windows 11, Chrome 131"
+  - type: textarea
+    id: details
+    attributes:
+      label: What exactly did you see?
+      description: Error messages word for word, and what the radio's screen shows now.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: Paste the "Copy diagnostics" block from the patcher if it gave you one.
+      render: text
+  - type: textarea
+    id: media
+    attributes:
+      label: Photos or screenshots

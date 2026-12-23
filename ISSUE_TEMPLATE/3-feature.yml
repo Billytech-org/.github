@@ -1,0 +1,26 @@
+name: Feature request
+description: Something you'd like the radio to do. Rough ideas are welcome in Discussions first.
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: project
+    attributes:
+      label: Which project?
+      options:
+        - B-ICAT (IC-705)
+        - Frank Mode (TH-D74)
+        - The emulators
+        - The website or installers
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like it to do?
+      description: What you'd use it for on the air helps more than how it should be built.
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: How do you do this today, if at all?

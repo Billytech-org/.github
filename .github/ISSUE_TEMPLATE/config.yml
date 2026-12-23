@@ -3,6 +3,6 @@ contact_links:
   - name: Question, idea, or "it works on my radio"
     url: https://github.com/Billytech-org/.github/discussions
     about: Ask how to do something, suggest a feature, or tell us how it went. Bugs go in an issue.
-  - name: No GitHub account? Email instead
-    url: https://billytech.org/contact/
-    about: Send the same details by email and Billy will file it for you.
+  - name: No GitHub account? Use the report form
+    url: https://billytech.org/report/
+    about: Same questions, no account needed. Your contact details stay private.
